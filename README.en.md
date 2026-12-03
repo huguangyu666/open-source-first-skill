@@ -139,6 +139,7 @@ open-source-first/
 └── references/
     ├── common-ecosystems.md          # Tier 1: Deprecated traps vs Modern standards
     ├── creative-and-shaders.md       # Tier 2A: Low-token shader & visual porting guide
+    ├── frontend-motion-and-showcase.md # Tier 2A: Frontend motion, 3D product showcases & live-site benchmarking
     ├── open-assets-and-data.md       # Tier 2B: Textures, HDRI, 3D models, datasets, SFX & anti-CORS guide
     ├── product-level-alternatives.md # Tier 3: Open-source giants (IM, Agents, Docs)
     └── search-playbook.md            # High-signal queries, raw fetch & CLI asset download verification

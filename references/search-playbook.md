@@ -16,12 +16,17 @@
 * `site:npmtrends.com <候选1> vs <候选2>`
   * *示例*：`site:npmtrends.com @dnd-kit/core vs react-beautiful-dnd`
 
-### 2. 寻找 Tier 2A 视觉特效、Shader 与物理算法 (Shaders & Algorithms)
+### 2. 寻找 Tier 2A 视觉特效、Shader、物理算法与前端动效先验 (Shaders & Motion)
 * `site:shadertoy.com "<特效关键词>"`
   * *示例*：`site:shadertoy.com "black hole" "lensing"`
   * *示例*：`site:shadertoy.com "atmospheric scattering" rayleigh`
 * `github <关键词> (threejs OR webgl OR glsl) stars:>50`
   * *示例*：`github "black hole" threejs stars:>50`
+* **前端动效与 3D 产品展示标杆**：
+  * `site:tympanus.net/codrops <3d OR scroll OR webgl OR transition>`（MIT 开源创意动效源码）
+  * `site:awwwards.com <product showcase OR 3d OR webgl>`（仅参考交互编排与技术路线，不扒闭源资产）
+  * `github "gsap" "scrolltrigger" threejs OR "exploded view"`
+  * `react-three-fiber drei ScrollControls Environment example`
 
 ### 3. 寻找 Tier 2B 开源贴图、3D 模型、真实数据集与音效 (Assets & Data)
 * **星球/PBR 贴图与 HDRI**：

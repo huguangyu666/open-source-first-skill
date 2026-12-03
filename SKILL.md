@@ -1,6 +1,6 @@
 ---
 name: open-source-first
-description: Enforces rigorous research before action across code, open assets, and open datasets — covering production-grade libraries, shader/algorithm harvesting, open 2D/3D/audio/scientific assets (textures, GLB models, HDRIs, star catalogs, SFX), dual-track open-source attribution (in-code comments AND project README credits), license checks, and sanity checks against reinventing existing products. Capitalizes on the tokenomics principle that reading mature code or downloading verified open assets is drastically cheaper, faster, and higher quality than generating everything from scratch. Use this skill in practical engineering.
+description: Enforces rigorous research before action across code, open assets, open datasets, and frontend motion/showcase benchmarking — covering production-grade libraries, shader/algorithm harvesting, open 2D/3D/audio/scientific assets (textures, GLB models, HDRIs, star catalogs, SFX), scroll choreography & live-site design benchmarking (learning architecture/pacing without scraping proprietary assets), dual-track open-source attribution, license checks, and sanity checks against reinventing existing products. Use this skill in practical engineering.
 ---
 
 # Open-Source First: 实战导向，调研先行，全要素开源优先
@@ -22,6 +22,7 @@ description: Enforces rigorous research before action across code, open assets, 
 | :--- | :--- |
 | 引入通用业务库、选型防踩坑（拖拽、日期、校验、虚拟列表、HTTP/重试等） | `references/common-ecosystems.md` |
 | 涉及 3D 渲染、GLSL Shader、物理模拟、粒子/流体/黑洞等高难视觉算法 | `references/creative-and-shaders.md` |
+| 涉及**前端动效、3D 产品展示、滚动叙事（Scrollytelling）、标杆网站参考** | `references/frontend-motion-and-showcase.md` |
 | 涉及**贴图/星球纹理、HDRI、3D 模型、真实科学/地理数据集、音效、字体** | `references/open-assets-and-data.md` |
 | 用户意图从零自研大型系统（IM、Coding Agent、协同文档等） | `references/product-level-alternatives.md` |
 | 需要执行高信噪比联网检索、直连抓取 Raw 源码或 CLI 下载校验资产 | `references/search-playbook.md` |
@@ -80,7 +81,10 @@ description: Enforces rigorous research before action across code, open assets, 
    - 用 `BoxGeometry` / `CylinderGeometry` 拼写实飞船/载具/建筑 → 先找 **NASA 3D Resources / Poly Pizza / Kenney / Khronos glTF** `.glb` 模型；
    - 用 `Math.random()` 编造真实星空、行星轨道或地理坐标 → 先找 **HYG Star Database / NASA JPL / Natural Earth** 开源数据集；
    - 用 `OscillatorNode` 拼刺耳蜂鸣声冒充真实引擎/环境音效 → 先找 **NASA Audio / Kenney Audio / Freesound (CC0)** 采样。
-4. **禁止杜撰资产 URL**：绝不凭记忆编造贴图/模型下载链接；每个 URL 必须经实际搜索或 HTTP 校验确认可用。
+4. **禁止无参考盲搓前端动效与 3D 展示**：
+   - 做 Landing Page、3D 产品展示（如参考南孚国际官网 3D 电池展示、Apple 产品页）或滚动交互前，先调研**标杆网站的交互编排与技术路线**（实时 WebGL 还是序列帧 Canvas），并用 `GSAP ScrollTrigger` / `Lenis` / `Motion` / `@react-three/drei` / `Codrops` / `React Bits` 等成熟开源方案落地；
+   - **版权红线**：参考商业闭源官网时**只学交互编排、运镜节奏与打光思路，严禁扒取对方闭源模型、贴图、图片、商用字体或混淆代码**。
+5. **禁止杜撰资产 URL**：绝不凭记忆编造贴图/模型下载链接；每个 URL 必须经实际搜索或 HTTP 校验确认可用。
 
 ---
 

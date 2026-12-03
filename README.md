@@ -139,6 +139,7 @@ open-source-first/
 └── references/
     ├── common-ecosystems.md          # Tier 1: 废弃老库避坑表与现代事实标准对照
     ├── creative-and-shaders.md       # Tier 2A: 黑洞/特效/Shader 低 Token 移植指南
+    ├── frontend-motion-and-showcase.md # Tier 2A: 前端动效、3D 产品展示与标杆网站参考（学编排不盗资产）
     ├── open-assets-and-data.md       # Tier 2B: 贴图/HDRI/3D模型/真实数据集/音效获取与防 CORS 落盘规范
     ├── product-level-alternatives.md # Tier 3: IM/Agent/协作文档开源天花板清单
     └── search-playbook.md            # 定向搜索、源码 Raw 直连与 CLI 资产下载校验手册

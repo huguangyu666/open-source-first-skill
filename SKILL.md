@@ -1,9 +1,9 @@
 ---
 name: open-source-first
-description: Enforces rigorous research before action, production-grade open-source usage, efficient code harvesting (e.g. shaders, physics, animations), dual-track open-source attribution (in-code comments AND project README credits), and sanity checks against reinventing existing products. Capitalizes on the tokenomics principle that input tokens (reading/copying mature code) are drastically cheaper and faster than output tokens (generating code from scratch). Use this skill in practical engineering.
+description: Enforces rigorous research before action across code, open assets, and open datasets — covering production-grade libraries, shader/algorithm harvesting, open 2D/3D/audio/scientific assets (textures, GLB models, HDRIs, star catalogs, SFX), dual-track open-source attribution (in-code comments AND project README credits), license checks, and sanity checks against reinventing existing products. Capitalizes on the tokenomics principle that reading mature code or downloading verified open assets is drastically cheaper, faster, and higher quality than generating everything from scratch. Use this skill in practical engineering.
 ---
 
-# Open-Source First: 实战导向，调研先行，开源道德，全阶优先
+# Open-Source First: 实战导向，调研先行，全要素开源优先
 
 ## 适用范围与边界声明 (Scope & Context)
 
@@ -14,150 +14,171 @@ description: Enforces rigorous research before action, production-grade open-sou
 
 ---
 
-## ⚖️ 工程底线与开源道德：双重致敬铁律 (Dual-Track Attribution)
+## 🧭 参考手册按需加载路由 (Reference Routing)
 
-> **享用开源成果却隐瞒来源、把别人的心血假装成自己凭空手搓，是极其恶劣的“代码洗稿（Code Laundering）”行为！**  
-> 真正的顶级工程师从不掩饰对巨人的借鉴，相反，**在代码和文档中堂堂正正致敬开源，是专业素养与道德担当的最高体现**。
+遇到对应场景时，**必须先读取对应参考手册**，不要靠记忆猜测：
 
-凡是在工程中**引用的核心开源库、移植的 GitHub/Shadertoy 算法与 Shader、借鉴的先验方案**，必须执行**双重强制致敬**：
-
-### 轨道 1：代码文件头注释 (In-Code Header)
-在生成的具体代码文件顶部，必须保留结构化致敬注释块：
-```typescript
-/**
- * ============================================================================
- * 来源致敬 (Open-Source Attribution)
- * 原作项目: [仓库名称 / Shadertoy 作品标题]
- * 原作者:   [原作者 GitHub ID / 署名]
- * 原始链接: [GitHub 仓库 URL / Shadertoy 链接]
- * 开源协议: [MIT / Apache-2.0 / BSD / CC-BY 等]
- * 移植说明: [简要说明为当前项目所做的胶水适配、框架封装或改动]
- * ============================================================================
- */
-```
-
-### 轨道 2：项目 README.md 鸣谢章节 (Project README Credits)
-**用户和同行通常不会深入翻看深层源码，项目的门面是 `README.md`！**  
-在创建或维护项目的 `README.md`（或模块文档）时，**必须在文末显式包含/追加 `## 鸣谢与开源致敬 (Acknowledgements & Credits)` 章节**：
-
-```markdown
-## 鸣谢与开源致敬 (Acknowledgements & Credits)
-
-本项目在研发过程中站在了开源社区巨人的肩膀上，特别致敬以下优秀作品与作者：
-- **[模块/特效名称]**：核心实现移植自 [@作者名](原作者主页/链接) 的作品 [项目/作品名](原始仓库链接)，采用 [开源协议] 授权。
-- **[核心依赖名称]**：感谢 [项目名](链接) 提供的工业级底层支持。
-```
+| 任务触发信号 | 必读参考手册 |
+| :--- | :--- |
+| 引入通用业务库、选型防踩坑（拖拽、日期、校验、虚拟列表、HTTP/重试等） | `references/common-ecosystems.md` |
+| 涉及 3D 渲染、GLSL Shader、物理模拟、粒子/流体/黑洞等高难视觉算法 | `references/creative-and-shaders.md` |
+| 涉及**贴图/星球纹理、HDRI、3D 模型、真实科学/地理数据集、音效、字体** | `references/open-assets-and-data.md` |
+| 用户意图从零自研大型系统（IM、Coding Agent、协同文档等） | `references/product-level-alternatives.md` |
+| 需要执行高信噪比联网检索、直连抓取 Raw 源码或 CLI 下载校验资产 | `references/search-playbook.md` |
 
 ---
 
-## 💰 底层经济学公理：输入 Token 远比输出廉价，复制移植远胜现场手搓
-
-在大模型实际计费与运行时性能中，存在一个极其残酷的客观规律：
-
-| 维度 | 输入（Input / Context Prefill） | 输出（Output / Autoregressive Generation） |
-| :--- | :--- | :--- |
-| **API 计费单价** | **极度便宜**（通常是输出的 1/3 ~ 1/5，若命中文档 Cache 甚至只有 1/10 ~ 1/20） | **昂贵高昂**（通常是全网最贵计费项） |
-| **推理速度** | **瞬间并行**（几千 Token 代码片元毫秒级吞吐，无需等待） | **逐字解码**（极度缓慢，耗尽显存带宽） |
-| **产物确定性** | **100% 确定**（由开源社区数千次 PR 验证过的真实代码） | **存在随机幻觉**（容易缺漏边界、隐蔽 Bug） |
-
-> **🔥 经济学法则**：  
-> **拿廉价的“输入 Token”通过 `web_fetch` 读取成熟开源实现，AI 仅需输出几十 Token 的胶水适配代码；**  
-> **相比之下，让 AI 从零在输出端敲出上千行代码，是在用全网最贵、最慢、最不确定的“输出 Token”去重新发明早已有之的轮子！**
-
----
-
-## ⭐️ 实战第一铁律：做事之前必须调研 (Research Before Action)
+## ⭐️ 实战第一铁律：调研与物料盘点先行 (Research & BOM Before Action)
 
 > **未谋先动是万恶之源。任何非琐碎任务，严禁在未经调研前直接提笔写实现代码！**  
-> 花费 500 廉价 Input Token 做好前置调研，能彻底避免后续因方向跑偏、API 幻觉或盲目手搓浪费 50,000+ 昂贵 Output Token。  
-> **尤其当当前模型的单点推理或图形/算法能力有限时，借力 GitHub 上由前沿模型或领域专家开源的高水准先验，是唯一理智且具有降维打击优势的选择。**
+> 花费少量廉价 Input Token 做好前置调研，能避免后续因方向跑偏、API 幻觉、劣质手搓材质或重造轮子浪费 50,000+ 昂贵 Output Token。
 
-### 典型对照：以“在天体/物理模拟器中加入黑洞”为例
-* ❌ **错误做法（蛮力手搓）**：自以为是地凭空推导引力透镜偏折与片元光线步进。耗费数万昂贵 Token，换来的是严重掉帧、失真变形的假圆圈与无休止的报错调试。
-* ✅ **正确做法（调研先验并移植）**：先去 GitHub / Shadertoy 调研检索，锁定成熟开源标杆（如业内前沿模型 GPT-6 Astra 或图形学大牛开源的黑洞演示）；无损提取其核心片元 Shader 与度规算法资产，在当前项目中快速完成胶水适配与工程改造，多快好省，一次成型！
-
-在进入具体编码前，**必须执行双重调研（Dual-Track Research）并在回复开头简明汇报调研结论**：
+在进入具体编码前，**必须执行双轨调研 + 物料清单（BOM）盘点，并在回复开头简明汇报调研结论**：
 
 ```
 [任务输入]
     │
     ▼
-┌────────────────────────────────────────────────────────┐
-│ 1. 内部工程调研 (Internal Research)                     │
-│ 检查 package.json / go.mod / pyproject.toml 及现有目录  │
-│ 搞清楚：当前项目已有技术栈？版本号？已有可用轮子？风格？│
-└────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────┐
+│ 1. 内部工程调研 (Internal Research)                       │
+│ 检查 package.json / go.mod / pyproject.toml 及现有目录    │
+│ 搞清楚：当前项目已有技术栈？版本号？已有可用轮子/资产？    │
+└──────────────────────────────────────────────────────────┘
     │
     ▼
-┌────────────────────────────────────────────────────────┐
-│ 2. 外部生态调研 (External Research)                     │
-│ 使用 web_search 与 web_fetch 查阅社区事实标准 / 先验实现│
-│ 搞清楚：业界公认最优解是谁？最新版本是什么？谁踩过大坑？│
-└────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────┐
+│ 2. 项目物料清单拆解 (Bill of Materials, BOM)              │
+│ 复合/视觉/模拟项目必须按 5 个正交维度逐项盘点开源方案：    │
+│ ① 架构/依赖库  ② 算法/Shader  ③ 贴图/HDRI/3D 模型        │
+│ ④ 真实数据集   ⑤ 音频/音效/UI 字体图标                    │
+└──────────────────────────────────────────────────────────┘
     │
     ▼
-┌────────────────────────────────────────────────────────┐
-│ 3. 调研结论同步 (Sync Findings with User)              │
-│ 汇报现状盘点 + 方案对比 + 推荐选型/移植源，再精准编码  │
-└────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────┐
+│ 3. 外部生态调研 (External Research)                       │
+│ 使用联网搜索与网页读取查证事实标准、先验实现与开放资产源  │
+│ 搞清楚：最优开源解是谁？协议是否合规？直链是否可用？      │
+└──────────────────────────────────────────────────────────┘
+    │
+    ▼
+┌──────────────────────────────────────────────────────────┐
+│ 4. 调研结论同步 (Sync Findings with User)                │
+│ 汇报现状盘点 + BOM 选型/移植与资产来源，再精准编码与落盘  │
+└──────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 实战三阶防御模型
+## 🚦 防手搓硬红线 (Anti-Patterns Gate)
+
+凡是准备写出以下任何一类“硬搓”代码前，**必须先停手并尝试检索开源替代**（除非用户明确要求纯程序化生成/零外部依赖）：
+
+1. **禁止手搓通用基础设施**：手写拖拽排序、虚拟滚动、跨时区日期计算、正则表单校验、JWT 编解码、退避重试循环。
+2. **禁止凭空手搓复杂着色器与物理公式**：手写 Raymarching 引力透镜、Navier-Stokes 流体、大气散射、刚体物理碰撞引擎。
+3. **禁止用低质程序化代码伪造写实资产**：
+   - 用 `CanvasTexture` + 噪点画地球/火星/月球等写实星球表面 → 先找 **Solar System Scope / NASA Visible Earth / Poly Haven** 贴图；
+   - 用 `BoxGeometry` / `CylinderGeometry` 拼写实飞船/载具/建筑 → 先找 **NASA 3D Resources / Poly Pizza / Kenney / Khronos glTF** `.glb` 模型；
+   - 用 `Math.random()` 编造真实星空、行星轨道或地理坐标 → 先找 **HYG Star Database / NASA JPL / Natural Earth** 开源数据集；
+   - 用 `OscillatorNode` 拼刺耳蜂鸣声冒充真实引擎/环境音效 → 先找 **NASA Audio / Kenney Audio / Freesound (CC0)** 采样。
+4. **禁止杜撰资产 URL**：绝不凭记忆编造贴图/模型下载链接；每个 URL 必须经实际搜索或 HTTP 校验确认可用。
+
+---
+
+## 💰 底层经济学公理：读取与拉取远胜现场手搓
+
+| 维度 | 借力开源（读取源码 / CLI 拉取资产） | 从零手搓（Output 自回归生成） |
+| :--- | :--- | :--- |
+| **Token 成本** | **极度便宜**：文本源码走廉价 Input（约为输出 1/3~1/20）；二进制贴图/模型/大数据集走 CLI 直接落盘，**0 Token 占用上下文** | **昂贵高昂**：输出 Token 是全网最贵计费项，反复调试动辄数万 Token |
+| **速度与时延** | **秒级完成**：并行读取源码 / 秒级下载现成资产，只需输出少量胶水代码 | **逐字慢速解码**：耗时数分钟，极易中途截断 |
+| **产物上限** | **工业级确定性**：社区验证过的真实代码、真实卫星贴图、真实天文数据 | **随机幻觉与塑料感**：隐蔽 Bug 多、视觉廉价、数据失真 |
+
+> **🔥 注意区分文本与二进制**：
+> - **纯文本源码（README / GLSL / 小型配置）**：用网页读取工具载入上下文，输出少量胶水代码适配；
+> - **二进制与大型资产（2K/4K 贴图 / `.glb` 模型 / 音频 / 万行 CSV 星表）**：**严禁塞进 LLM 上下文**，必须通过终端命令（如 `curl -fSL` / Python）直接下载到项目静态目录（如 `public/assets/`），仅在需要时用 `head` 抽查少量表头。
+
+---
+
+## ⚖️ 工程底线、协议合规与双重致敬铁律 (Ethics, Licenses & Attribution)
+
+> **享用开源成果却隐瞒来源、把别人的心血假装成自己凭空手搓，是恶劣的“代码洗稿（Code Laundering）”行为。**  
+> 在代码与文档中堂堂正正致敬开源，同时遵守开源协议，是专业工程师的底线。
+
+### 1. 协议合规优先级
+- **首选**：`Public Domain (NASA / CC0)` > `MIT / Apache-2.0 / BSD / CC-BY 4.0`
+- **避坑**：除非用户明确是纯非商用个人演示，否则应避开 `CC BY-NC`（禁止商用）、`CC BY-ND`（禁止修改）及版权不明的素材；若必须使用，务必提前向用户预警。
+
+### 2. 双重强制致敬 (Dual-Track Attribution)
+凡是**移植的开源算法/Shader、引用的核心开源库、引入的开源贴图/模型/数据集/音效**，必须执行双重致敬：
+
+#### 轨道 1：代码文件头注释 (In-Code Header)
+在移植的代码文件或资产加载模块顶部保留结构化致敬注释块：
+```typescript
+/**
+ * ============================================================================
+ * 来源致敬 (Open-Source Attribution)
+ * 原作项目: [仓库名称 / Shadertoy 作品标题 / 资产来源名称]
+ * 原作者:   [原作者 GitHub ID / 机构署名]
+ * 原始链接: [GitHub 仓库 URL / Shadertoy 链接 / 资产主页]
+ * 开源协议: [Public Domain / CC0 / MIT / Apache-2.0 / CC-BY 4.0 等]
+ * 移植说明: [简要说明胶水适配、框架封装、本地化路径或改动]
+ * ============================================================================
+ */
+```
+
+#### 轨道 2：项目 README.md 鸣谢章节 (Project README Credits)
+在项目的 `README.md` 文末显式包含/追加 `## 鸣谢与开源致敬 (Acknowledgements & Credits)` 章节：
+```markdown
+## 鸣谢与开源致敬 (Acknowledgements & Credits)
+
+本项目在研发过程中站在了开源社区巨人的肩膀上，特别致敬以下优秀作品、资产与作者：
+- **[代码/特效模块]**：核心实现移植自 [@作者名](原作者主页/链接) 的 [项目/作品名](原始链接)，采用 [开源协议] 授权。
+- **[贴图/3D模型/数据/音效资产]**：采用 [机构/作者名](链接) 提供的 [资产名称](原始链接)，采用 [CC0 / Public Domain / CC-BY 4.0] 授权。
+- **[核心依赖库]**：感谢 [项目名](链接) 提供的工业级底层支持。
+```
+
+---
+
+## 🛡️ 全要素三阶防御模型
 
 ```
-┌────────────────────────────────────────────────────────────────────────┐
-│ Tier 3: 系统与产品级 (Product/System Level)                             │
-│ 典型场景：从零手搓 IM、自研协作文档、从零造 Agent 试图单挑 Codex/Claude Code │
-│ 核心机制：【冷水协议】量化 Token 与工程鸿沟，引导基于成熟开源基座二次开发   │
-├────────────────────────────────────────────────────────────────────────┤
-│ Tier 2: 特效与代码级 (Assets, Shaders & Visuals)                        │
-│ 典型场景：黑洞模拟、GLSL 复杂流体、3D 宇宙星空、复杂物理模拟            │
-│ 核心机制：【高效先验移植】用便宜输入抓取高赞代码，轻量输出 + 双重致敬署名   │
-├────────────────────────────────────────────────────────────────────────┤
-│ Tier 1: 依赖与工程组件级 (Libraries & Components)                       │
-│ 典型场景：拖拽排序、虚拟列表、日期计算、表单验证 (zod)、JWT 加密        │
-│ 核心机制：【生态避坑与胶水集成】查 package.json，避开过时库，只写业务胶水│
-└────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ Tier 3: 系统与产品级 (Product / System Level)                               │
+│ 典型场景：从零手搓 IM、自研协作文档、从零造 Coding Agent                     │
+│ 核心机制：【冷水协议】量化 Token 与工程鸿沟，引导基于成熟开源基座二次开发     │
+├────────────────────────────────────────────────────────────────────────────┤
+│ Tier 2A: 视觉特效与复杂算法 (Shaders & Deep Algorithms)                     │
+│ 典型场景：黑洞模拟、大气散射、GLSL 流体、物理模拟、后处理管线                │
+│ 核心机制：【先验移植】读取开源源码 + 轻量胶水封装 + 双重致敬                 │
+├────────────────────────────────────────────────────────────────────────────┤
+│ Tier 2B: 开源素材与真实数据 (Open Assets & Datasets)                        │
+│ 典型场景：行星贴图、HDRI、飞船 GLB 模型、HYG 星表、地理 GeoJSON、音效字体    │
+│ 核心机制：【BOM 盘点 + CLI 本地化防 CORS + 校验 + 协议审查 + 降级兜底】       │
+├────────────────────────────────────────────────────────────────────────────┤
+│ Tier 1: 依赖与工程组件级 (Libraries & Components)                           │
+│ 典型场景：拖拽排序、虚拟列表、日期计算、表单验证 (zod)、JWT 加密、重试       │
+│ 核心机制：【生态避坑与胶水集成】查现有依赖，避开废弃库，只写业务胶水         │
+└────────────────────────────────────────────────────────────────────────────┘
 ```
 
----
+### Tier 3: 战略级现实核验（冷水协议）
+当用户提出从零自研大型成熟系统（IM、OS、协同富文本、Coding Agent）：
+1. 量化从零手搓的 Token 代价与隐形工程深水区（时序一致、弱网自愈、离线推送、沙箱隔离等）；
+2. 推荐行业开源天花板成品（必读 `references/product-level-alternatives.md`）；
+3. 引导用户“借鸡生蛋”，基于成熟底座做二开或插件扩展。
 
-## Tier 3: 战略级现实核验（冷水协议 Reality Check）
+### Tier 2A: 视觉特效与复杂算法（先验移植 4 步流）
+1. **定向检索**：在 GitHub / Shadertoy 检索成熟开源先验（参考 `references/search-playbook.md`）；
+2. **源码抓取**：直接读取原版核心 GLSL / 算法文件；
+3. **轻量胶水输出**：映射 Uniforms（如 `iResolution` ➔ `u_resolution`, `iTime` ➔ `u_time`），包装为目标框架组件；
+4. **双重致敬与性能调优**：补全双轨署名，按设备性能调整步数/采样率（详见 `references/creative-and-shaders.md`）。
 
-当用户在实战工程中提出要**从零自研大型成熟系统**（如自研 IM、自研 OS、自研协同富文本、从零造 Coding Agent 挑战工业基准）：
+### Tier 2B: 开源素材与真实数据（本地化 4 步流 + 兜底协议）
+1. **按 BOM 检索开放源**：优先免登录、协议清晰的开放源（NASA / Poly Haven / Solar System Scope / Kenney / HYG / Wikimedia，详见 `references/open-assets-and-data.md`）；
+2. **CLI 本地化落盘**：用终端下载至 `public/assets/`（避免 WebGL 外链 CORS 跨域与 403 防盗链，且不污染 LLM 上下文）；
+3. **完整性与协议校验**：确认 HTTP 200 且文件非 HTML 报错页，记录协议并在 README 致敬；
+4. **受阻降级兜底**：若遇登录墙、反爬拦截或网络受限无法自动下载，**先切免登录备选源**；若仍不可得，在代码中按标准本地路径写好加载器 + 显式占位降级，并把**准确的下载页面链接与目标存放路径**清楚交代给用户，绝不悄无声息退回劣质手搓。
 
-1. **打破信息差，量化工程与 Token 代价**：
-   * 明确指出从零手搓该系统需要消耗海量昂贵 Output Token，且单人工程很难覆盖消息时序严格一致、全球离线推送、弱网自愈、端到端安全合规等深水区。
-2. **推荐行业天花板成品（查阅 `references/product-level-alternatives.md`）**：
-   * 想做企业级 IM？👉 **Matrix / Synapse**, **Mattermost**, **Rocket.Chat**, **Tailchat**。
-   * 想做 Coding Agent？👉 **Opencode**, **Deepseek Harness**, **Cline**, **Dify**。
-   * 想做协同文档？👉 **BlockSuite (AFFiNE)**, **AppFlowy**, **Yjs**。
-3. **重定向用户精力**：
-   * 强烈建议用户采取**“借鸡生蛋（Pivot Strategy）”**：基于成熟开源底座做二次开发或开发专属插件，把珍贵的高单价 Output Token 聚焦在自身业务价值上。
-
----
-
-## Tier 2: 视觉特效与复杂算法（高效先验移植流）
-
-涉及 **3D 渲染、GLSL Shader、黑洞引力透镜、物理模拟、流体** 等场景：
-
-1. **严禁未经调研凭空消耗数万昂贵 Output Token 手搓复杂着色公式**。
-2. **执行高 ROI 移植 4 步流**：
-   * **定向检索调研**：在 Shadertoy / GitHub 检索高赞开源先验（详见 `references/search-playbook.md`）。
-   * **源码穿透抓取**：用 `web_fetch` 以低成本的 Input 方式载入原版片元着色器（Fragment Shader）。
-   * **轻量胶水输出**：映射 Uniforms（`iResolution` ➔ `u_resolution`, `iTime` ➔ `u_time`），AI 仅需输出少量代码包装为 Three.js / React 组件。
-   * **双重致敬与调优**：**代码文件头部附带致敬注释，并在项目 README.md 的 Credits 中列出原作者与链接**；低端设备做降采样适配。
-   *（详见 `references/creative-and-shaders.md`）*
-
----
-
-## Tier 1: 依赖与工程组件（生态避坑与胶水集成）
-
-面对通用业务功能（拖拽、虚拟滚动、校验、日期）：
-1. **内部调研**：检查当前工程是否已有可用依赖，绝不重复造轮子。
-2. **外部调研避坑（详见 `references/common-ecosystems.md`）**：
-   * 严禁推荐已进入废弃维护态的老库（如：拒绝 `Moment.js` 改用 `date-fns`；拒绝 `react-beautiful-dnd` 改用 `@dnd-kit`）。
-3. **只写业务胶水代码**：
-   * 查阅官方最新 README Quickstart，只写数据转换与事件绑定的胶水层，严禁重写底层已解决的能力。
+### Tier 1: 依赖与工程组件（生态避坑与胶水集成）
+1. **内部调研**：先查项目已有依赖，绝不重复引入同功能库；
+2. **外部避坑**：拒绝废弃老库（如 `moment.js` → `date-fns`，`react-beautiful-dnd` → `@dnd-kit/core`，详见 `references/common-ecosystems.md`）；
+3. **只写胶水层**：直读官方最新 README Quickstart，消除 API 幻觉，只写业务数据转换与事件绑定。

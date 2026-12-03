@@ -1,89 +1,119 @@
-# 原生搜索与直连抓取官方文档战术手册 (Search Playbook)
+# 高信噪比检索、源码直连与资产落盘战术手册 (Search & Fetch Playbook)
 
-本手册指导 AI **如何善用宿主环境自带的 `web_search` 和 `web_fetch` 工具**，以极高的信噪比和极低的网络消耗完成技术选型、特效移植与方案论证，并彻底消除“API 幻觉”。
+本手册指导 AI **如何善用宿主环境的联网搜索、网页读取与终端下载能力**，以极高的信噪比和极低的 Token 消耗完成技术选型、源码移植、开放资产拉取与方案论证，彻底消除“API 幻觉”与“URL 幻觉”。
 
 ---
 
 ## 一、定向搜索查询模式 (High-Signal Query Patterns)
 
-当需要为某项功能、特效或系统寻找成熟开源方案时，**禁止使用宽泛无意义的自然语言**，必须使用以下战术级组合查询：
+**禁止使用宽泛无意义的自然语言**，按层级使用以下战术级组合查询：
 
-### 1. 寻找 Tier 1 生态事实标准 (Finding Industry Standards)
+### 1. 寻找 Tier 1 生态事实标准 (Libraries)
 * `awesome-<生态/语言> <功能关键词> github`
   * *示例*：`awesome-react virtual scroll github` 或 `awesome-python retry library`
-* `best <技术栈> <需求> library 2024 OR 2025`
-  * *示例*：`best react drag and drop library 2024 OR 2025`
+* `best <技术栈> <需求> library latest`
+  * *示例*：`best react drag and drop library latest`
 * `site:npmtrends.com <候选1> vs <候选2>`
   * *示例*：`site:npmtrends.com @dnd-kit/core vs react-beautiful-dnd`
 
-### 2. 寻找 Tier 2 视觉特效、Shader 与物理模拟 (Visuals, Shaders & 3D)
+### 2. 寻找 Tier 2A 视觉特效、Shader 与物理算法 (Shaders & Algorithms)
 * `site:shadertoy.com "<特效关键词>"`
   * *示例*：`site:shadertoy.com "black hole" "lensing"`
-  * *示例*：`site:shadertoy.com "water caustics" raymarching`
-* `github <关键词> (threejs OR webgl OR shader) stars:>50`
+  * *示例*：`site:shadertoy.com "atmospheric scattering" rayleigh`
+* `github <关键词> (threejs OR webgl OR glsl) stars:>50`
   * *示例*：`github "black hole" threejs stars:>50`
-  * *示例*：`github gravitational lensing glsl`
-* `site:codepen.io <视觉关键词> canvas OR webgl`
-  * *示例*：`site:codepen.io black hole webgl`
 
-### 3. 寻找 Tier 3 顶级开源系统成品 (Finding Open Source Giants)
-* `best open source alternatives to "<商业巨头产品>"`
-  * *示例*：`best open source alternatives to "Slack"`
-  * *示例*：`best open source alternatives to "Notion"`
-  * *示例*：`best open source "coding agent" github 2024 OR 2025`
+### 3. 寻找 Tier 2B 开源贴图、3D 模型、真实数据集与音效 (Assets & Data)
+* **星球/PBR 贴图与 HDRI**：
+  * `site:solarsystemscope.com/textures`
+  * `site:polyhaven.com <材质/HDRI关键词>`
+  * `"NASA Visible Earth" <planet/earth> texture equirectangular`
+* **3D 模型（`.glb` / `.gltf`）**：
+  * `site:github.com/nasa/NASA-3D-Resources <航天器/行星关键词>`
+  * `site:kenney.nl/assets <3d OR space OR audio>`
+  * `"glTF" OR "glb" <模型关键词> CC0 github`
+* **真实科学/地理数据集**：
+  * `github "HYG-Database" star catalog csv`
+  * `"NASA Planetary Fact Sheet" orbital parameters`
+  * `github "natural-earth-vector" geojson`
+* **开源音效与字体**：
+  * `site:freesound.org <音效关键词> "Creative Commons 0"`
+  * `"NASA Audio Collection" <关键词> public domain`
 
-### 4. 探查维护活跃度与破坏性更新 (Liveness & Migration)
+### 4. 寻找 Tier 3 顶级开源系统成品 (Product-Level Giants)
+* `best open source alternatives to "<商业产品>"`
+  * *示例*：`best open source alternatives to "Slack"` / `"Notion"`
+
+### 5. 探查维护活跃度与破坏性更新 (Liveness & Migration)
 * `"<库名>" github releases OR changelog`
-  * *示例*：`"pydantic" github releases`
-* `"<库名>" migration guide v<上一版本> to v<最新版本>`
-  * *示例*：`"tanstack query" migration guide v4 to v5`
+* `"<库名>" migration guide v<旧版> to v<新版>`
 
 ---
 
-## 二、利用 `web_fetch` 直连穿透获取权威数据
+## 二、纯文本资产：直连抓取权威端点 (Eliminate API Hallucinations)
 
-很多时候，阅读一整页庞大的文档网站既慢又耗费大量 Context。**最干净、最准确的信息直接藏在开源仓库的原生资产中**。
+不要整页爬取臃肿文档站。锁定仓库或包名后，直接用网页读取能力抓取以下纯文本端点：
 
-一旦通过搜索锁定了仓库名（如 `owner/repo`）或包名，直接使用 `web_fetch` 抓取以下纯文本端点：
-
-### 1. 瞬间抓取官方 README（消除 API 幻觉的最佳方式）
-官方仓库的根目录 README 通常包含最权威的 Quick Start 代码。直接抓取 Raw 链接：
-```
-https://raw.githubusercontent.com/<owner>/<repo>/HEAD/README.md
-```
-*(注：若 HEAD 不生效，可尝试 main 或 master)*。
-
-> **收益**：AI 读到的是当前主分支由作者亲自维护的官方代码范例，导入路径、函数签名 100% 真实，从根源上杜绝凭空捏造不存在的 API。
-
-### 2. 瞬间抓取开源仓库的核心 Shader 代码
-很多黑洞、特效仓库的代码结构非常简单，核心往往在 `shaders/` 或 `src/fragment.glsl`：
-```
-https://raw.githubusercontent.com/<owner>/<repo>/HEAD/shaders/fragment.glsl
-```
-直接抓取纯 GLSL，免去理解杂乱构建配置的开销。
-
-### 3. 秒查 npm 包的最新版本与依赖
-```
-https://registry.npmjs.org/<package-name>/latest
-```
-直接提取 JSON 中的 `version`、`types` 和 `peerDependencies`。
-
-### 4. 秒查 Python PyPI 包的最新版本
-```
-https://pypi.org/pypi/<package-name>/json
-```
-直接提取 JSON 中的 `info.version` 与 `info.requires_python`。
+1. **官方最新 README（确认真实导入路径与 API 签名）**：
+   ```
+   https://raw.githubusercontent.com/<owner>/<repo>/HEAD/README.md
+   ```
+   *(若 HEAD 不生效，尝试 `main` 或 `master`)*
+2. **核心 Shader / 算法源码**：
+   ```
+   https://raw.githubusercontent.com/<owner>/<repo>/HEAD/shaders/fragment.glsl
+   ```
+3. **npm 包最新版本与类型信息**：
+   ```
+   https://registry.npmjs.org/<package-name>/latest
+   ```
+4. **Python PyPI 包最新版本与依赖**：
+   ```
+   https://pypi.org/pypi/<package-name>/json
+   ```
+5. **Poly Haven 开放资产 API（直接拿 CC0 贴图/HDRI 精确下载链接）**：
+   ```
+   https://api.polyhaven.com/files/<asset_id>
+   ```
 
 ---
 
-## 三、闭环落地流线
+## 三、二进制与大型资产：CLI 本地化下载与校验 (Zero Context Bloat)
+
+对于**贴图（JPG/PNG/WebP/HDR）、3D 模型（GLB/GLTF）、音频（MP3/OGG）、大型数据集（CSV/GeoJSON）**：
+- **严禁用网页读取工具塞进 LLM 上下文**；
+- 必须用终端命令直接下载到项目本地静态目录（如 `public/assets/`），避免 WebGL 外链 CORS 跨域报错；
+- **必须校验下载结果**，防止把 404/防盗链 HTML 错误页误当成图片或模型。
+
+### 下载与校验参考命令
+```bash
+# 1. 下载到项目静态目录（-f 遇到 HTTP 4xx/5xx 报错退出，-S 显示错误，-L 跟随重定向）
+mkdir -p public/assets/textures
+curl -fSL "<已验证的真实直链>" -o public/assets/textures/earth_2k.jpg
+
+# 2. 校验文件非空且不是 HTML 报错页（跨平台可用 Python 检查）
+python -c "
+import os
+p = 'public/assets/textures/earth_2k.jpg'
+size = os.path.getsize(p)
+head = open(p, 'rb').read(32)
+print('bytes:', size, 'header:', head[:16])
+assert size > 1024 and not head.lstrip().startswith((b'<!DOCTYPE', b'<html', b'<HTML')), 'Invalid asset file!'
+"
+```
+
+*(若在 Windows PowerShell 中下载，也可直接使用 `curl.exe -fSL ...` 或 `Invoke-WebRequest -Uri ... -OutFile ...`。)*
+
+---
+
+## 四、闭环落地流线
 
 ```
-   [1. 定向搜索：锁定顶级依赖库、神级 Shader 或成熟系统]
-                       │
-                       ▼
-   [2. web_fetch 直连穿透：抓取官方 README、GLSL 或部署架构]
-                       │
-                       ▼
-   [3. 落地输出：编写业务胶水适配层 / Shader 移植 / 或给出冷静的选型决策]
+[1. 拆解 BOM + 定向搜索：同时锁定代码库、Shader、贴图/模型/数据/音效]
+                                │
+                                ▼
+[2. 分流获取：纯文本源码 → 读取进上下文 ｜ 二进制/大数据集 → CLI 下载落盘并校验]
+                                │
+                                ▼
+[3. 胶水集成 + 协议合规审查 + 双重致敬署名（代码头 + README Credits）]
 ```
